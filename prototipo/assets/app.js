@@ -1,0 +1,160 @@
+/* Header, footer y render de páginas del prototipo MA */
+(function(){
+var page=document.body.getAttribute('data-page'),root=document.documentElement;
+var NAV=[['proyectos','proyectos.html','Proyectos'],['piezas','piezas.html','Piezas a medida'],['sillon','sillon-encordado.html','Sillón encordado'],['bitacora','bitacora.html','Bitácora'],['acabados','acabados.html','Acabados'],['somos','somos-ma.html','Somos MA']];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function q(k){return new URLSearchParams(location.search).get(k)}
+function $(s){return document.querySelector(s)}
+function specs(rows){return rows.map(function(r){return '<div class="spec"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join('')}
+function dl(cls){return '<a class="btn '+(cls||'')+'" href="'+MA.catalogo.url+'" download>Descargar catálogo <span aria-hidden="true">↓</span><span class="sr-only"> ('+MA.catalogo.peso+')</span></a>'}
+
+/* Header */
+var hd=document.createElement('header');hd.className='hd';
+hd.innerHTML='<a class="skip" href="#main">Saltar al contenido</a>'+
+'<div class="proto">Prototipo v2<span class="proto-long"> · navegación y contenidos en revisión</span></div>'+
+'<div class="wrap"><a class="hd-logo" href="index.html" aria-label="MA Mueblería de autor, inicio"><img src="../img/logo_mark_black.png" alt=""><span>Mueblería de autor<br>Taller de carpintería</span></a>'+
+'<nav id="nav" aria-label="Principal"><ul>'+NAV.map(function(n){return '<li><a href="'+n[1]+'"'+(page===n[0]?' aria-current="page"':'')+'>'+n[2]+'</a></li>'}).join('')+
+'<li class="dl-m"><a href="'+MA.catalogo.url+'" download>Descargar catálogo ↓</a></li></ul></nav>'+
+'<div class="hd-cta"><a class="btn dl" href="'+MA.catalogo.url+'" download>Catálogo <span aria-hidden="true">↓</span><span class="sr-only"> PDF</span></a>'+
+'<a class="btn btn-primary" href="cotizar.html"'+(page==='cotizar'?' aria-current="page"':'')+'>Cotizar</a>'+
+'<button class="btn menu-btn" aria-expanded="false" aria-controls="nav">Menú</button></div></div>';
+document.body.insertBefore(hd,document.body.firstChild);
+var mb=hd.querySelector('.menu-btn');
+function menu(o){root.style.setProperty('--hd-h',hd.getBoundingClientRect().bottom+'px');hd.classList.toggle('open',o);document.documentElement.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Cerrar':'Menú'}
+mb.addEventListener('click',function(){menu(!hd.classList.contains('open'))});
+hd.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',function(e){if(!hd.classList.contains('open'))return;
+  if(e.key==='Escape'){menu(false);mb.focus()}
+  if(e.key==='Tab'){var fs=[].slice.call(hd.querySelectorAll('.hd-logo,#nav a,.hd-cta .btn-primary,.menu-btn')).filter(function(x){return x.offsetParent}),a=fs[0],z=fs[fs.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+addEventListener('resize',function(){if(innerWidth>1240&&hd.classList.contains('open'))menu(false)});
+
+/* Footer */
+var ft=document.createElement('footer');ft.className='ft';
+ft.innerHTML='<div class="wrap"><div class="ft-grid">'+
+'<div><img class="ft-logo" src="../img/logo_full_black.png" alt="MA Mueblería de autor"><p class="muted" style="margin-top:20px;color:var(--on-dark-2);max-width:30ch">Taller de carpintería de autor en Maitencillo. Proyectos para todo Chile.</p></div>'+
+'<nav aria-label="Mapa del sitio"><h2>Mapa del sitio</h2><ul><li><a href="index.html">Inicio</a></li>'+NAV.map(function(n){return '<li><a href="'+n[1]+'">'+n[2]+'</a></li>'}).join('')+'<li><a href="cotizar.html">Cotizar</a></li></ul></nav>'+
+'<div><h2>Contacto</h2><ul><li><a href="mailto:[CORREO]">[Correo pendiente]</a></li><li><a href="https://wa.me/'+MA.whatsapp.num+'">WhatsApp '+MA.whatsapp.ver+'</a></li><li><a href="'+MA.instagram+'">Instagram @ma.muebleriadeautor</a></li><li>Visitas al taller solo con agenda previa</li></ul></div>'+
+'<div><h2>Portafolio 2026</h2><ul><li><a href="'+MA.catalogo.url+'" download>Descargar catálogo (PDF, 8 MB)</a></li><li><a href="cotizar.html">Cotizar un proyecto</a></li></ul></div>'+
+'</div><div class="ft-bottom mono"><span>© 2026 MA Mueblería de autor</span><span>Maitencillo, Chile</span></div></div>';
+document.body.appendChild(ft);
+
+/* Tarjetas */
+function cardProyecto(p){return '<a class="card" href="proyecto.html?p='+p.slug+'"><span class="ph"><img src="'+p.portada+'" alt="" loading="lazy"></span><div class="card-meta mono"><span>'+esc(MA.alcances[p.alcance])+'</span><span>'+esc(p.lugar)+'</span></div><h3 class="h3">'+esc(p.nombre)+'</h3><p>'+esc(p.resumen)+'</p></a>'}
+function cardPieza(p){return '<a class="card" href="'+(p.url||'pieza.html?p='+p.slug)+'"><span class="ph"><img src="'+im(p.fotos[0][0])+'" alt="" loading="lazy">'+(p.url?'<b class="badge ph-badge">Pídelo en línea</b>':'')+'</span><div class="card-meta mono"><span>'+esc(MA.tipos[p.tipo])+'</span><span>Adaptable</span></div><h3 class="h3">'+esc(p.nombre)+'</h3><p>'+esc(p.origen)+'</p></a>'}
+
+/* Filtros genéricos */
+function filtros(el,opts,list,render,target,countEl,noun){
+  el.innerHTML=opts.map(function(o,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-k="'+o[0]+'">'+esc(o[1])+'</button>'}).join('');
+  function run(k){var r=list.filter(function(x){return k==='all'||x._keys.indexOf(k)>-1});target.innerHTML=r.map(render).join('');countEl.textContent=r.length+' '+noun+(r.length===1?'':'s')}
+  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});run(b.dataset.k)});
+  run('all');
+}
+
+/* Páginas */
+if(page==='home'){
+  $('#home-proyectos').innerHTML=MA.proyectos.slice(0,3).map(cardProyecto).join('');
+  $('#home-piezas').innerHTML=MA.piezas.slice(0,3).map(cardPieza).join('');
+}
+if(page==='proyectos'){
+  MA.proyectos.forEach(function(p){p._keys=[p.alcance].concat(p.conArq?['arq']:[])});
+  filtros($('#filters'),[['all','Todos'],['casa-completa','Casa completa'],['mobiliario','Mobiliario a medida'],['pieza-unica','Pieza única'],['arq','Con arquitectos']],MA.proyectos,cardProyecto,$('#list'),$('#count'),'proyecto');
+}
+if(page==='piezas'){
+  MA.piezas.forEach(function(p){p._keys=[p.tipo]});
+  var o=[['all','Todas']];for(var k in MA.tipos)o.push([k,MA.tipos[k]]);
+  filtros($('#filters'),o,MA.piezas,cardPieza,$('#list'),$('#count'),'pieza');
+}
+if(page==='proyecto'||page==='pieza'){
+  var isP=page==='proyecto', list=isP?MA.proyectos:MA.piezas, it=MA.p(isP?'proyectos':'piezas',q('p'))||list[0], i=list.indexOf(it);
+  document.title=it.nombre+' — MA Mueblería de autor';
+  var prev=list[(i-1+list.length)%list.length], next=list[(i+1)%list.length];
+  var base=isP?'proyecto.html?p=':'pieza.html?p=';
+  var acab=!isP&&it.acabado?MA.p('acabados',it.acabado):null;
+  var info=isP?
+    '<span class="mono muted">'+esc(MA.alcances[it.alcance])+' · '+esc(it.lugar)+'</span><h1>'+esc(it.nombre)+'</h1><p class="lead">'+esc(it.texto)+'</p>'+
+    '<div><h2 class="mono" style="margin-bottom:12px">Qué hicimos</h2><ul class="chips">'+it.muebles.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></div>'+
+    '<div>'+specs(it.ficha)+'</div>'+
+    '<div class="adapt"><b class="h3">¿Un proyecto así para tu casa u oficina?</b><p class="muted">Cuéntanos de tu proyecto y te contactamos para conversar el diseño.</p><div class="btns"><a class="btn btn-primary" href="cotizar.html?ref='+it.slug+'">Cotizar un proyecto similar</a></div></div>'
+  : '<span class="mono muted">'+esc(MA.tipos[it.tipo])+' · '+esc(it.origen)+'</span><h1>'+esc(it.nombre)+'</h1><p class="lead">'+esc(it.texto)+'</p><div>'+specs(it.ficha)+'</div>'+
+    '<div class="adapt"><b class="h3">Pídela igual o adáptala</b><p>Podemos fabricar esta pieza tal cual o ajustarla a tu espacio:</p><ul><li><b>Medidas:</b> largo, ancho, alto, patas</li><li><b>Madera:</b> según disponibilidad y uso</li><li><b>Terminación:</b> natural, teñido, <a href="acabados.html">yakisugi, pátina…</a></li></ul><div class="btns"><a class="btn btn-primary" href="cotizar.html?ref='+it.slug+'">Cotizar esta pieza</a></div></div>'+
+    (acab?'<p class="muted">Terminación: <a href="acabados.html#'+acab.slug+'">'+esc(acab.nombre)+'</a></p>':'');
+  $('#crumbs').innerHTML='<ol><li><a href="index.html">Inicio</a></li><li><a href="'+(isP?'proyectos.html">Proyectos':'piezas.html">Piezas a medida')+'</a></li><li aria-current="page">'+esc(it.nombre)+'</li></ol>';
+  $('#info').innerHTML=info;
+  $('#gallery').innerHTML=it.fotos.map(function(f){return '<img src="'+im(f[0])+'" alt="'+esc(f[1])+'" loading="lazy">'}).join('');
+  $('#pager').innerHTML='<a class="link" href="'+base+prev.slug+'">← '+esc(prev.nombre)+'</a><a class="link" href="'+base+next.slug+'">'+esc(next.nombre)+' →</a>';
+}
+if(page==='acabados'){
+  $('#list').innerHTML=MA.acabados.map(function(a,n){
+    var ps=MA.piezas.filter(function(p){return p.acabado===a.slug});
+    var pr=a.proyectos.map(function(s){var p=MA.p('proyectos',s);return '<a href="proyecto.html?p='+s+'">'+esc(p.nombre)+'</a>'});
+    return '<article id="'+a.slug+'" class="detail" style="border-top:1px solid var(--ink);padding-top:48px"><div class="detail-info"><span class="mono muted">Acabado 0'+(n+1)+'</span><h2 class="h2">'+esc(a.nombre)+'</h2><p class="lead">'+esc(a.texto)+'</p><div>'+specs(a.ficha)+'</div>'+
+    ((ps.length||pr.length)?'<p class="muted">Lo usamos en: '+pr.concat(ps.map(function(p){return '<a href="pieza.html?p='+p.slug+'">'+esc(p.nombre)+'</a>'})).join(', ')+'</p>':'')+
+    '<div class="btns"><a class="btn btn-primary" href="cotizar.html?acabado='+a.slug+'">Quiero este acabado</a></div></div><div class="gallery">'+a.fotos.map(function(f){return '<img src="'+im(f[0])+'" alt="'+esc(f[1])+'" loading="lazy">'}).join('')+'</div></article>';
+  }).join('');
+}
+if(page==='cotizar'&&window.initCotizar)initCotizar();
+
+/* Cursor: dibujo del sillón encordado (solo mouse/trackpad) */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  var d=document.documentElement,c=document.createElement('img');c.id='cursor';c.src='../img/cursor.png';c.alt='';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  d.classList.add('cur');
+  var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;c.classList.add('on')});
+  document.addEventListener('mouseleave',function(){c.classList.remove('on')});
+  document.addEventListener('mouseover',function(e){var t=e.target;c.classList.toggle('big',!!t.closest('a,button,label,.hot'));c.classList.toggle('off',!!t.closest('input:not([type=radio]):not([type=checkbox]),textarea,select'))});
+  (function loop(){cx+=(x-cx)*(reduce?1:0.22);cy+=(y-cy)*(reduce?1:0.22);c.style.transform='translate('+(cx-c.offsetWidth/2)+'px,'+(cy-c.offsetHeight/2)+'px)';requestAnimationFrame(loop)})();
+}
+/* ===== v2.3: movimiento, móvil y firma del sillón ===== */
+var anim=!reduce&&'IntersectionObserver' in window;
+
+/* Carruseles en móvil: listas que se deslizan */
+[].forEach.call(document.querySelectorAll('.rail'),function(r){r.setAttribute('tabindex','0');r.setAttribute('role','region');if(!r.getAttribute('aria-label'))r.setAttribute('aria-label',(r.dataset.label||'Lista')+', desliza para ver más')});
+
+/* Aparición suave al hacer scroll */
+if(anim){
+  root.classList.add('anim');
+  var sel='main .sec-head, main .hero h1, main .hero .lead, main .hero .btns, main .card, main .path, main .steps li, main .post, main .craft, main .cat-band > *, main .anat, main .names, main .article > *, main .gallery img, main .crafts, main .detail-info > *, main .star-buy > *, main .ft-grid > *';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  function watch(el){if(el.classList.contains('rv'))return;var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.classList.add('rv');el.style.setProperty('--d',Math.min(sib,4)*70+'ms');io.observe(el)}
+  els.forEach(watch);
+  // contenido que se vuelve a pintar (filtros)
+  [].forEach.call(document.querySelectorAll('#list'),function(l){new MutationObserver(function(){[].forEach.call(l.children,function(c){c.classList.add('rv','in')})}).observe(l,{childList:true})});
+}
+
+/* Transición entre páginas: la foto de la tarjeta "viaja" a la página de detalle */
+document.addEventListener('click',function(e){var a=e.target.closest('a.card,a.post');if(!a)return;var i=a.querySelector('img');if(i)i.style.viewTransitionName='foto'});
+var hero=document.querySelector('#gallery img, #cfg-img, .article .wide img');
+if(hero&&(page==='proyecto'||page==='pieza'||page==='sillon'||!!document.querySelector('.article')))hero.style.viewTransitionName='foto';
+
+/* Header: se esconde al bajar y vuelve al subir */
+var lastY=scrollY,ticking=false;
+function onScroll(){var y=scrollY,open=hd.classList.contains('open')||hd.contains(document.activeElement);
+  hd.classList.toggle('hide',!open&&y>320&&y>lastY);hd.classList.toggle('scrolled',y>8);lastY=y;
+  if(mbar){var h=root.scrollHeight-innerHeight,p=h>0?y/h:0;mbar.style.setProperty('--p',p.toFixed(4));mbar.classList.toggle('show',!nearFt)}
+  ticking=false}
+addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+
+/* Barra de acciones en móvil, con el sillón recorriendo la página */
+var mbar=null,nearFt=false;
+if(page!=='cotizar'){
+  mbar=document.createElement('nav');mbar.className='mbar';mbar.setAttribute('aria-label','Acciones rápidas');
+  var star=page==='sillon';
+  mbar.innerHTML='<div class="mbar-track" aria-hidden="true"><img src="../img/cursor.png" alt=""></div><div class="mbar-btns">'+
+    (star?'<a class="btn btn-primary" href="#cfg">Armar y pedir</a><a class="btn" id="mbar-wa" href="https://wa.me/'+MA.whatsapp.num+'?text='+encodeURIComponent('Hola MA, me interesa el sillón encordado')+'">WhatsApp</a>'
+         :'<a class="btn btn-primary" href="cotizar.html">Cotizar</a><a class="btn" href="https://wa.me/'+MA.whatsapp.num+'?text='+encodeURIComponent('Hola MA, vengo de la web y tengo una consulta')+'">WhatsApp</a>')+'</div>';
+  document.body.appendChild(mbar);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){nearFt=es[0].isIntersecting;onScroll()}).observe(ft);
+}
+onScroll();
+hd.addEventListener('focusin',function(){hd.classList.remove('hide')});
+
+/* En pantallas táctiles, el sillón aparece donde tocas */
+if(!reduce&&matchMedia('(hover: none), (pointer: coarse)').matches){
+  addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;
+    var s=document.createElement('img');s.src='../img/cursor.png';s.alt='';s.className='stamp';s.setAttribute('aria-hidden','true');
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},700)},{passive:true});
+}
+})();
