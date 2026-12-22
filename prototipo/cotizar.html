@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cotizar un proyecto — MA Mueblería de autor</title>
+<meta name="description" content="Cuéntanos de tu proyecto: una casa completa, varios muebles o una pieza a medida. Te contactamos para conversar.">
+<link rel="icon" type="image/png" href="../img/logo_mark_black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=27">
+</head>
+<body data-page="cotizar">
+<main id="main">
+<div class="wrap form-wrap">
+<aside>
+<span class="mono eyebrow">Cotizar</span>
+<h1 class="h2" style="margin-bottom:20px">Cuéntanos de tu proyecto</h1>
+<p class="muted" style="margin-bottom:32px">4 pasos, unos 2 minutos. Te contactamos para conversar el diseño y darte una propuesta.</p>
+<ol class="progress" id="progress">
+<li aria-current="step"><span>01</span>Quién eres</li>
+<li><span>02</span>Qué necesitas</li>
+<li><span>03</span>Tu proyecto</li>
+<li><span>04</span>Contacto</li>
+</ol>
+</aside>
+
+<form id="f" novalidate>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<fieldset data-step="1">
+<legend tabindex="-1">¿Quién eres?</legend>
+<div class="opts" role="radiogroup">
+<div class="opt"><input type="radio" name="perfil" id="pf1" value="Particular"><label for="pf1"><b>Particular</b><span>Quiero muebles para mi casa.</span></label></div>
+<div class="opt"><input type="radio" name="perfil" id="pf2" value="Arquitecto / interiorista / diseñador"><label for="pf2"><b>Arquitecto, interiorista o diseñador</b><span>Busco un taller para un proyecto de mi oficina.</span></label></div>
+<div class="opt"><input type="radio" name="perfil" id="pf3" value="Empresa / otro"><label for="pf3"><b>Viña, hotel o empresa</b><span>Ediciones especiales, salas de cata, regalos corporativos…</span></label></div>
+</div>
+<p class="err" id="e1" hidden>Elige una opción para continuar.</p>
+</fieldset>
+
+<fieldset data-step="2" hidden>
+<legend tabindex="-1">¿Qué necesitas?</legend>
+<div class="opts" role="radiogroup">
+<div class="opt"><input type="radio" name="tipo" id="t1" value="Casa completa"><label for="t1"><b>Amoblar una casa completa</b><span>Cocina, clósets, camas, baños, libreros…</span></label></div>
+<div class="opt"><input type="radio" name="tipo" id="t2" value="Varios muebles"><label for="t2"><b>Varios muebles</b><span>Para uno o más espacios.</span></label></div>
+<div class="opt"><input type="radio" name="tipo" id="t3" value="Una pieza del portafolio"><label for="t3"><b>Una pieza del portafolio</b><span>Igual o adaptada en medidas, madera o terminación.</span></label></div>
+<div class="opt"><input type="radio" name="tipo" id="t4" value="Fabricar mi diseño"><label for="t4"><b>Fabricar mi diseño</b><span>Tengo planos o una idea definida.</span></label></div>
+<div class="opt"><input type="radio" name="tipo" id="t5" value="Aún no lo sé"><label for="t5"><b>Aún no lo sé</b><span>Quiero conversar primero.</span></label></div>
+</div>
+<p class="err" id="e2" hidden>Elige una opción para continuar.</p>
+</fieldset>
+
+<fieldset data-step="3" hidden>
+<legend tabindex="-1">Tu proyecto</legend>
+<div id="ref" hidden></div>
+<div class="two">
+<div class="field"><label for="ubic">Ubicación</label><input id="ubic" name="ubicacion" autocomplete="address-level2" placeholder="Comuna o región"></div>
+<div class="field"><label for="etapa">Etapa</label><select id="etapa" name="etapa"><option value="">Elige una</option><option>Es una idea</option><option>Tengo planos o referencias</option><option>La obra está en construcción</option><option>La casa ya está construida</option></select></div>
+</div>
+<div class="field">
+<p class="flabel" id="plazo-l">¿Cuándo te gustaría empezar?</p>
+<span class="hint" id="plazo-h">Esta es la agenda del taller: así sabes desde ya cuándo podemos partir. Una casa completa toma de 4 a 9 meses de fabricación.</span>
+<div class="cal" id="cal" role="radiogroup" aria-labelledby="plazo-l" aria-describedby="plazo-h"></div>
+<ul class="cal-key mono" aria-hidden="true"><li><i class="st-disponible"></i>Con cupo</li><li><i class="st-pocos"></i>Pocos cupos</li><li><i class="st-completo"></i>Lista de espera</li></ul>
+<p class="cal-note" id="cal-note" aria-live="polite"></p>
+</div>
+<div class="field"><label for="msg">Cuéntanos qué necesitas <span class="muted">(obligatorio)</span></label><textarea id="msg" name="mensaje" aria-describedby="msg-h" required></textarea><span class="hint" id="msg-h">Qué muebles, medidas aproximadas, maderas o terminaciones que te gusten.</span><p class="err" id="e3" hidden>Escribe una breve descripción para continuar.</p></div>
+<div class="field"><label for="arch">Planos o referencias <span class="muted">(opcional)</span></label><input type="file" id="arch" name="archivos" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg"><span class="hint">PDF, imágenes o DWG.</span></div>
+</fieldset>
+
+<fieldset data-step="4" hidden>
+<legend tabindex="-1">¿Cómo te contactamos?</legend>
+<div class="field"><label for="nom">Nombre</label><input id="nom" name="nombre" autocomplete="name" required><p class="err" id="e4n" hidden>Escribe tu nombre.</p></div>
+<div class="two">
+<div class="field"><label for="mail">Correo</label><input id="mail" name="correo" type="email" autocomplete="email" required><p class="err" id="e4m" hidden>Escribe un correo válido, por ejemplo nombre@dominio.cl.</p></div>
+<div class="field"><label for="tel">Teléfono o WhatsApp <span class="muted">(opcional)</span></label><input id="tel" name="telefono" type="tel" autocomplete="tel" placeholder="+56 9"></div>
+</div>
+<div class="field"><label for="ofi">Oficina o empresa <span class="muted">(opcional)</span></label><input id="ofi" name="oficina" autocomplete="organization"></div>
+<div class="field meet" id="meet" hidden>
+<p class="flabel" id="meet-l">Agenda la primera reunión con Martín Acuña <span class="muted">(opcional)</span></p>
+<span class="hint" id="meet-h">Videollamada de 30 minutos para conocer tu proyecto. Los horarios libres salen del calendario de Martín, y la reunión queda agendada en el suyo.</span>
+<div class="days" id="days" role="radiogroup" aria-labelledby="meet-l" aria-describedby="meet-h"></div>
+<p class="mono muted" style="font-size:12px">Prototipo: horarios de ejemplo. En la web real es la agenda de Google Calendar de Martín.</p>
+</div>
+</fieldset>
+
+<div id="done" hidden tabindex="-1">
+<span class="mono eyebrow">Mensaje enviado</span>
+<h2 class="h2" style="margin-bottom:20px">Gracias, ya tenemos tu proyecto.</h2>
+<p class="lead" id="done-msg" style="margin-bottom:32px">Te escribiremos para conversar los detalles. Mientras tanto, revisa el catálogo completo.</p>
+<div class="btns"><a class="btn btn-primary" href="assets/catalogo-ma-muebleria-de-autor-2026.pdf" download>Descargar catálogo ↓</a><a class="btn" href="proyectos.html">Ver proyectos</a></div>
+<p class="mono muted" style="margin-top:32px">Prototipo: el formulario aún no envía datos.</p>
+</div>
+
+<div class="form-nav" id="nav-f">
+<button type="button" class="btn" id="back" hidden>← Atrás</button>
+<button type="submit" class="btn btn-primary" id="next" style="margin-left:auto">Continuar →</button>
+</div>
+</form>
+</div>
+</main>
+<script src="assets/data.js?v=27"></script>
+<script>
+function initCotizar(){
+  var f=document.getElementById('f'),steps=[].slice.call(f.querySelectorAll('fieldset')),prog=[].slice.call(document.querySelectorAll('#progress li')),
+      back=document.getElementById('back'),next=document.getElementById('next'),live=document.getElementById('live'),cur=0;
+  var sp=new URLSearchParams(location.search),ref=sp.get('ref'),acab=sp.get('acabado'),perfil=sp.get('perfil');
+  // Precarga según desde dónde llega la persona
+  if(perfil==='arq'){document.getElementById('pf2').checked=true;document.getElementById('t4').checked=true}
+  var item=ref&&(MA.p('piezas',ref)||MA.p('proyectos',ref));
+  if(item){
+    var isPieza=!!MA.p('piezas',ref);
+    document.getElementById(isPieza?'t3':'t1').checked=true;
+    if(!isPieza&&item.alcance!=='casa-completa')document.getElementById('t2').checked=true;
+    var r=document.getElementById('ref');r.hidden=false;r.className='ref-box';
+    r.innerHTML='<img src="'+(item.portada||im(item.fotos[0][0]))+'" alt=""><div><span class="mono muted">'+(isPieza?'Pieza de referencia':'Proyecto de referencia')+'</span><br><b>'+item.nombre+'</b></div>';
+    document.getElementById('msg').value=isPieza?'Me interesa la '+item.nombre+'. Me gustaría cambiar: ':'Me interesa un proyecto similar a '+item.nombre+'. ';
+  }
+  var cfg=sp.get('cfg');
+  if(cfg){document.getElementById('msg').value='Quiero pedir un sillón encordado: '+cfg+'.\nComentarios: '}
+  if(perfil==='vina'){document.getElementById('pf3').checked=true;document.getElementById('t2').checked=true;document.getElementById('msg').value='Me interesa una edición del sillón encordado con duelas de nuestras barricas. '}
+  if(acab){var a=MA.p('acabados',acab);if(a)document.getElementById('msg').value='Me interesa el acabado '+a.nombre+' para: '}
+  // Agenda del taller: meses con cupo
+  var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+      EST={disponible:'Con cupo',pocos:'Pocos cupos',completo:'Lista de espera'},
+      NOTA={disponible:'hay cupo para empezar tu proyecto.',pocos:'quedan pocos cupos. Si es un proyecto grande, te recomendamos agendar pronto la primera reunión.',completo:'el taller está completo. Te dejamos en lista de espera y te proponemos la fecha más cercana.'},
+      cal=document.getElementById('cal'),note=document.getElementById('cal-note'),hoy=new Date(),h='';
+  MA.agenda.cupos.forEach(function(st,i){var d=new Date(hoy.getFullYear(),hoy.getMonth()+1+i,1),m=MES[d.getMonth()],v=m+' '+d.getFullYear();
+    h+='<div class="opt"><input type="radio" name="plazo" id="mes'+i+'" value="'+v+'" data-st="'+st+'"><label for="mes'+i+'"><b>'+m.charAt(0).toUpperCase()+m.slice(1,3)+'</b><span>'+d.getFullYear()+'</span><em class="st st-'+st+'">'+EST[st]+'</em></label></div>'});
+  h+='<div class="opt"><input type="radio" name="plazo" id="mesx" value="Sin fecha aún" data-st=""><label for="mesx"><b>Sin fecha</b><span>Aún no lo sé</span></label></div>';
+  cal.innerHTML=h;
+  cal.addEventListener('change',function(e){var st=e.target.dataset.st;note.textContent=st?e.target.value.charAt(0).toUpperCase()+e.target.value.slice(1)+': '+NOTA[st]:'';note.className='cal-note'+(st?' n-'+st:'')});
+  // Reunión con Martín (solo proyectos grandes)
+  var DIA=['dom','lun','mar','mié','jue','vie','sáb'],days=document.getElementById('days'),dh='',k=0,dt=new Date(hoy);
+  while(k<6){dt.setDate(dt.getDate()+1);if(dt.getDay()===0||dt.getDay()===6||(dt.getMonth()===11&&dt.getDate()===25)||(dt.getMonth()===0&&dt.getDate()===1))continue;
+    var lab=DIA[dt.getDay()]+' '+dt.getDate()+' '+MES[dt.getMonth()].slice(0,3);
+    dh+='<div class="day"><span class="mono">'+lab+'</span><div class="slots">';
+    MA.agenda.horas.forEach(function(hr,j){var busy=MA.agenda.ocupado.some(function(o){return o[0]===k&&o[1]===j});
+      dh+=busy?'<span class="slot-busy" aria-hidden="true">'+hr+'</span>':'<div class="opt slot"><input type="radio" name="reunion" id="r'+k+j+'" value="'+lab+' · '+hr+'"><label for="r'+k+j+'"><b>'+hr+'</b><span class="sr-only"> '+lab+'</span></label></div>'});
+    dh+='</div></div>';k++}
+  days.innerHTML=dh;
+  function grande(){return ['Casa completa','Varios muebles','Fabricar mi diseño'].indexOf(f.tipo.value)>-1||f.perfil.value!=='Particular'}
+  function show(n){
+    if(n===3)document.getElementById('meet').hidden=!grande();
+    steps.forEach(function(s,i){s.hidden=i!==n});
+    prog.forEach(function(p,i){p.classList.toggle('done',i<n);if(i===n)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current')});
+    back.hidden=n===0;next.textContent=n===steps.length-1?'Enviar':'Continuar →';
+    live.textContent='Paso '+(n+1)+' de '+steps.length;
+    var lg=steps[n].querySelector('legend');lg&&lg.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'smooth'});cur=n;
+  }
+  function err(id,bad,input){var e=document.getElementById(id);e.hidden=!bad;if(input){input.setAttribute('aria-invalid',bad);if(bad)input.setAttribute('aria-describedby',id)}return bad}
+  function valid(n){
+    if(n===0)return !err('e1',!f.perfil.value);
+    if(n===1)return !err('e2',!f.tipo.value);
+    if(n===2){var m=document.getElementById('msg');var b=err('e3',!m.value.trim(),m);if(b)m.focus();return !b}
+    if(n===3){var no=document.getElementById('nom'),ma=document.getElementById('mail');
+      var b1=err('e4n',!no.value.trim(),no),b2=err('e4m',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ma.value),ma);
+      if(b1)no.focus();else if(b2)ma.focus();return !(b1||b2)}
+    return true;
+  }
+  f.addEventListener('change',function(e){if(e.target.type==='radio'){err(cur===0?'e1':'e2',false)}});
+  f.addEventListener('submit',function(e){e.preventDefault();if(!valid(cur))return;
+    if(cur<steps.length-1){show(cur+1)}else{steps.forEach(function(s){s.hidden=true});document.getElementById('nav-f').hidden=true;
+      prog.forEach(function(p){p.classList.add('done');p.removeAttribute('aria-current')});var d=document.getElementById('done');var rr=f.querySelector('input[name=reunion]:checked');if(rr&&grande())document.getElementById('done-msg').textContent='Tu reunión con Martín quedó solicitada para el '+rr.value+'. Te llegará la invitación por correo con el link de la videollamada.';d.hidden=false;d.focus();window.scrollTo({top:0,behavior:'smooth'})}});
+  back.addEventListener('click',function(){show(cur-1)});
+}
+</script>
+<script src="assets/app.js?v=27"></script>
+</body>
+</html>
