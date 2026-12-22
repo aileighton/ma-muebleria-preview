@@ -4,34 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bitácora — MA Mueblería de autor</title>
+<title>Desde el taller · Blog del carpintero — MA Mueblería de autor</title>
 <meta name="description" content="Lo que pasa en el taller: exploraciones, oficios y procesos detrás de cada mueble de MA.">
 <link rel="icon" type="image/png" href="../img/logo_mark_black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=29">
+<link rel="stylesheet" href="assets/styles.css?v=39">
 </head>
 <body data-page="bitacora">
 <main id="main">
 
 <section class="sec" style="padding-top:56px"><div class="wrap">
-<div class="sec-head"><div><span class="mono eyebrow">Desde el taller</span><h1 class="h2">Bitácora</h1></div><p class="mono muted" style="max-width:40ch">Lo que probamos, aprendemos y fabricamos entre un proyecto y otro.</p></div>
+<div class="sec-head"><div><span class="mono eyebrow">Blog del carpintero</span><h1 class="h2">Desde el taller</h1></div><p class="muted" style="max-width:44ch">Lo que probamos, aprendemos y fabricamos entre un proyecto y otro: exploraciones con materiales, oficio y técnica, y las herramientas que usamos.</p></div>
 
-<a class="post" href="bitacora-duelas.html" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:72px">
-<img src="../img/duelas-perforadas-tintes-vino-ma-muebleria-de-autor.jpg" alt="" style="aspect-ratio:16/10">
-<div><span class="mono muted">Exploración · Sillón encordado · Enero 2027</span><h2 class="h2" style="margin:14px 0 16px">Cuando el vino tiñe la madera</h2><p class="lead">Estamos probando el sillón encordado con duelas de barricas. La de vino blanco y la de carménère no se parecen en nada.</p><span class="link" style="display:inline-block;margin-top:24px">Leer →</span></div>
+<div class="filters" id="cats" role="group" aria-label="Filtrar por tema">
+<button type="button" aria-pressed="true" data-k="all">Todo</button><button type="button" aria-pressed="false" data-k="exploraciones">Exploraciones</button><button type="button" aria-pressed="false" data-k="tecnica">Oficio y técnica</button><button type="button" aria-pressed="false" data-k="herramientas">Herramientas</button><button type="button" aria-pressed="false" data-k="proyectos">Proyectos</button>
+</div>
+<p class="mono muted count" id="count" aria-live="polite"></p>
+
+<a class="post feat" data-cat="exploraciones" href="bitacora-duelas.html">
+<img src="../img/duelas-barrica-tintes-vino-fila-ma-muebleria-de-autor.jpg" alt="">
+<div><span class="mono muted">Exploraciones · Sillón encordado · Enero 2027</span><h2 class="h2" style="margin:14px 0 16px">Cuando el vino tiñe la madera</h2><p class="lead">Estamos probando el sillón encordado con duelas de barricas. La de vino blanco y la de carménère no se parecen en nada.</p><span class="link" style="margin-top:16px">Leer →</span></div>
 </a>
 
-<div class="posts">
-<article class="post" id="despiece"><img src="../img/despiece-sillon-encordado-pizarra-ma-muebleria-de-autor.jpg" alt="Pizarra del taller con el despiece del sillón encordado y sus medidas" loading="lazy"><span class="mono muted">Taller</span><h2 class="h3">Despiece del sillón: de la pizarra al taller</h2><p>Antes de cortar, cada pieza de la silla Tokio se anota en la pizarra del taller: cuántas, de qué largo, de qué madera. Así se arma el despiece de una tanda.</p></article>
-<article class="post" id="chiporro"><img src="../img/sillones-encordados-taller-ma-muebleria-de-autor.jpg" alt="Sillones encordados en el taller" loading="lazy"><span class="mono muted">Oficios</span><h2 class="h3">Por qué chiporro</h2><p>El uso de cuerdas y chiporros se inspira en las monturas de los gauchos de la Patagonia. Los chiporros, de pelo corto, se fabrican en Valdivia.</p></article>
-<article class="post" id="futaleufu"><img src="../img/pata-futaleufu-living-encordado-ma-muebleria-de-autor.jpg" alt="Bancas encordadas en Pata Futaleufú" loading="lazy"><span class="mono muted">Proyectos</span><h2 class="h3">El encordado en una casa completa</h2><p>En Pata Futaleufú usamos el sistema encordado en sillones, sillas de comedor, respaldos y camas. <a href="proyecto.html?p=pata-futaleufu">Ver el proyecto →</a></p></article>
-<article class="post soon"><img src="../img/duelas-manos-carpintero-ma-muebleria-de-autor.jpg" alt="" loading="lazy"><span class="mono muted">Próximamente</span><h2 class="h3">La primera tanda con duelas</h2><p>Enero 2027: cómo salió.</p></article>
+<div class="posts" id="list-posts">
+<article class="post" id="despiece" data-cat="tecnica"><img src="../img/despiece-sillon-encordado-pizarra-ma-muebleria-de-autor.jpg" alt="Pizarra del taller con el despiece del sillón encordado y sus medidas" loading="lazy"><span class="mono muted">Oficio y técnica</span><h2 class="h3">Despiece del sillón: de la pizarra al taller</h2><p>Antes de cortar, cada pieza del sillón se anota en la pizarra del taller: cuántas, de qué largo, de qué madera. Así se arma el despiece de una tanda.</p></article>
+<article class="post" id="chiporro" data-cat="exploraciones"><img src="../img/sillones-encordados-taller-ma-muebleria-de-autor.jpg" alt="Sillones encordados en el taller" loading="lazy"><span class="mono muted">Exploraciones · Oficios del sur</span><h2 class="h3">Por qué chiporro</h2><p>El uso de cuerdas y chiporros se inspira en las monturas de los gauchos de la Patagonia. Los chiporros, de pelo corto, se fabrican en Valdivia.</p></article>
+<article class="post" id="futaleufu" data-cat="proyectos"><img src="../img/pata-futaleufu-living-encordado-ma-muebleria-de-autor.jpg" alt="Bancas encordadas en Pata Futaleufú" loading="lazy"><span class="mono muted">Proyectos</span><h2 class="h3">El encordado en una casa completa</h2><p>En Pata Futaleufú usamos el sistema encordado en sillones, sillas de comedor, respaldos y camas. <a href="proyecto.html?p=pata-futaleufu">Ver el proyecto →</a></p></article>
+<article class="post soon" data-cat="exploraciones"><img src="../img/duelas-manos-carpintero-ma-muebleria-de-autor.jpg" alt="" loading="lazy"><span class="mono muted">Próximamente · Exploraciones</span><h2 class="h3">La primera tanda con duelas</h2><p>Enero 2027: cómo salió.</p></article>
+<article class="post soon" data-cat="tecnica"><img src="../img/duela-cepillado-taller-ma-muebleria-de-autor.jpg" alt="" loading="lazy"><span class="mono muted">Próximamente · Oficio y técnica</span><h2 class="h3">Tips de taller</h2><p>Consejos cortos de carpintería: cómo trabajamos una unión, una terminación o una madera difícil.</p></article>
+<article class="post soon" data-cat="herramientas"><img src="../img/carpintero-velador-madera-taller-ma-muebleria-de-autor.jpg" alt="" loading="lazy"><span class="mono muted">Próximamente · Herramientas</span><h2 class="h3">Las herramientas del taller</h2><p>Qué usamos, para qué y por qué. Un espacio también para probar herramientas junto a las marcas.</p></article>
 </div>
 </div></section>
+
+<!-- Academia: hoy es una lista de espera. Cuando exista, pasa a ser su propia sección del menú (academia.html) con cursos de pago. -->
+<section class="sec sec-dark" aria-labelledby="t-acad"><div class="wrap acad">
+<div>
+<span class="mono eyebrow">Próximamente · Academia MA</span>
+<h2 id="t-acad" class="h2" style="margin-bottom:20px">Aprende a hacer un mueble, paso a paso</h2>
+<p class="lead" style="color:var(--on-dark-2);margin-bottom:28px">Clases en video y planos para fabricar en tu casa piezas del taller, con la técnica que usamos todos los días.</p>
+<ul class="acad-list"><li>Videos paso a paso, de la madera en bruto a la terminación</li><li>Planos y despiece descargables</li><li>Lista de herramientas y maderas para cada pieza</li></ul>
+</div>
+<form class="acad-form" id="acad-form" novalidate>
+<p class="flabel" style="color:var(--on-dark-2)">Lista de espera</p>
+<p style="margin:8px 0 20px">Déjanos tu correo y te avisamos cuando abra el primer curso.</p>
+<div class="field"><label for="acad-mail">Tu correo</label><input id="acad-mail" type="email" autocomplete="email" required aria-describedby="acad-msg"></div>
+<button class="btn btn-light btn-primary" type="submit" style="margin-top:16px;width:100%">Avísame cuando abra</button>
+<p id="acad-msg" class="acad-msg" aria-live="polite"></p>
+</form>
+</div></section>
 </main>
-<script src="assets/data.js?v=29"></script>
-<script src="assets/app.js?v=29"></script>
+<script src="assets/data.js?v=39"></script>
+<script src="assets/app.js?v=39"></script>
+<script>
+(function(){
+  var cats=document.getElementById('cats'),items=[].slice.call(document.querySelectorAll('[data-cat]')).filter(function(x){return x!==cats}),count=document.getElementById('count');
+  function run(k){var n=0;items.forEach(function(it){var on=k==='all'||it.dataset.cat===k;it.hidden=!on;if(on)n++});count.textContent=n+(n===1?' artículo':' artículos')}
+  cats.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(cats.children,function(x){x.setAttribute('aria-pressed',x===b)});run(b.dataset.k)});
+  run('all');
+  var f=document.getElementById('acad-form'),m=document.getElementById('acad-mail'),msg=document.getElementById('acad-msg');
+  f.addEventListener('submit',function(e){e.preventDefault();var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value);m.setAttribute('aria-invalid',!ok);
+    msg.textContent=ok?'Listo, te avisaremos cuando abra. (Prototipo: todavía no guarda correos.)':'Escribe un correo válido, por ejemplo nombre@dominio.cl.';if(!ok)m.focus()});
+})();
+</script>
 </body>
 </html>
