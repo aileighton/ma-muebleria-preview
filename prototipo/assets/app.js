@@ -1,7 +1,7 @@
 /* Header, footer y render de páginas del prototipo MA */
 (function(){
 var page=document.body.getAttribute('data-page'),root=document.documentElement;
-var NAV=[['proyectos','proyectos.html','Proyectos'],['piezas','piezas.html','Piezas a medida'],['sillon','sillon-encordado.html','Sillón encordado'],['bitacora','bitacora.html','Bitácora'],['acabados','acabados.html','Acabados'],['somos','somos-ma.html','Somos MA']];
+var NAV=[['proyectos','proyectos.html','Proyectos'],['piezas','piezas.html','Piezas a medida'],['sillon','sillon-encordado.html','Sillón encordado'],['bitacora','bitacora.html','Desde el taller'],['acabados','acabados.html','Acabados'],['somos','somos-ma.html','Somos MA']];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function q(k){return new URLSearchParams(location.search).get(k)}
 function $(s){return document.querySelector(s)}
@@ -12,29 +12,37 @@ function dl(cls){return '<a class="btn '+(cls||'')+'" href="'+MA.catalogo.url+'"
 var hd=document.createElement('header');hd.className='hd';
 hd.innerHTML='<a class="skip" href="#main">Saltar al contenido</a>'+
 '<div class="proto">Prototipo v2<span class="proto-long"> · navegación y contenidos en revisión</span></div>'+
-'<div class="wrap"><a class="hd-logo" href="index.html" aria-label="MA Mueblería de autor, inicio"><img src="../img/logo_mark_black.png" alt=""><span>Mueblería de autor<br>Taller de carpintería</span></a>'+
-'<nav id="nav" aria-label="Principal"><ul>'+NAV.map(function(n){return '<li><a href="'+n[1]+'"'+(page===n[0]?' aria-current="page"':'')+'>'+n[2]+'</a></li>'}).join('')+
-'<li class="dl-m"><a href="'+MA.catalogo.url+'" download>Descargar catálogo ↓</a></li></ul></nav>'+
-'<div class="hd-cta"><a class="btn dl" href="'+MA.catalogo.url+'" download>Catálogo <span aria-hidden="true">↓</span><span class="sr-only"> PDF</span></a>'+
-'<a class="btn btn-primary" href="cotizar.html"'+(page==='cotizar'?' aria-current="page"':'')+'>Cotizar</a>'+
-'<button class="btn menu-btn" aria-expanded="false" aria-controls="nav">Menú</button></div></div>';
+'<div class="wrap hd-row"><div class="hd-l"><a class="hd-link" href="'+MA.catalogo.url+'" download>Catálogo <span aria-hidden="true">↓</span><span class="sr-only"> PDF</span></a><a class="hd-link hd-ig" href="'+MA.instagram+'" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre en otra pestaña)</span></a></div>'+
+'<a class="hd-logo" href="index.html" aria-label="MA Mueblería de autor, inicio"><img src="../img/logo_full_black.png" alt=""></a>'+
+'<div class="hd-r"><a class="btn btn-primary hd-cot" href="cotizar.html"'+(page==='cotizar'?' aria-current="page"':'')+'>Cotizar</a>'+
+'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menú</span></button></div></div>';
 document.body.insertBefore(hd,document.body.firstChild);
-var mb=hd.querySelector('.menu-btn');
-function menu(o){root.style.setProperty('--hd-h',hd.getBoundingClientRect().bottom+'px');hd.classList.toggle('open',o);document.documentElement.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Cerrar':'Menú'}
-mb.addEventListener('click',function(){menu(!hd.classList.contains('open'))});
-hd.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
-document.addEventListener('keydown',function(e){if(!hd.classList.contains('open'))return;
-  if(e.key==='Escape'){menu(false);mb.focus()}
-  if(e.key==='Tab'){var fs=[].slice.call(hd.querySelectorAll('.hd-logo,#nav a,.hd-cta .btn-primary,.menu-btn')).filter(function(x){return x.offsetParent}),a=fs[0],z=fs[fs.length-1];
+var scrim=document.createElement('div');scrim.className='scrim';
+var dr=document.createElement('nav');dr.id='nav';dr.className='drawer';dr.setAttribute('aria-label','Principal');dr.hidden=true;
+dr.innerHTML='<button class="drawer-x" type="button" aria-label="Cerrar menú"><span aria-hidden="true"></span><span class="lbl">Cerrar</span></button>'+
+'<ul><li><a href="index.html"'+(page==='home'?' aria-current="page"':'')+'>Inicio</a></li>'+NAV.map(function(n){return '<li><a href="'+n[1]+'"'+(page===n[0]?' aria-current="page"':'')+'>'+n[2]+'</a></li>'}).join('')+
+'<li><a href="cotizar.html"'+(page==='cotizar'?' aria-current="page"':'')+'>Cotizar</a></li><li><a href="'+MA.catalogo.url+'" download>Descargar catálogo ↓</a></li></ul>'+
+'<p class="drawer-ft"><a href="'+MA.instagram+'" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/'+MA.whatsapp.num+'" target="_blank" rel="noopener">WhatsApp</a></p>';
+document.body.insertBefore(dr,hd.nextSibling);document.body.insertBefore(scrim,dr);
+var mb=hd.querySelector('.menu-btn'),dx=dr.querySelector('.drawer-x'),tmr;
+function menu(o){clearTimeout(tmr);if(o){dr.hidden=false;void dr.offsetWidth}
+  root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);
+  if(o){dx.focus()}else{tmr=setTimeout(function(){if(!root.classList.contains('menu-open'))dr.hidden=true},450);mb.focus()}}
+mb.addEventListener('click',function(){menu(true)});
+dx.addEventListener('click',function(){menu(false)});
+scrim.addEventListener('click',function(){menu(false)});
+dr.addEventListener('click',function(e){if(e.target.closest('a'))root.classList.remove('menu-open')});
+document.addEventListener('keydown',function(e){if(!root.classList.contains('menu-open'))return;
+  if(e.key==='Escape')menu(false);
+  if(e.key==='Tab'){var fs=[].slice.call(dr.querySelectorAll('button,a')),a=fs[0],z=fs[fs.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-addEventListener('resize',function(){if(innerWidth>1240&&hd.classList.contains('open'))menu(false)});
 
 /* Footer */
 var ft=document.createElement('footer');ft.className='ft';
 ft.innerHTML='<div class="wrap"><div class="ft-grid">'+
 '<div><img class="ft-logo" src="../img/logo_full_black.png" alt="MA Mueblería de autor"><p class="muted" style="margin-top:20px;color:var(--on-dark-2);max-width:30ch">Taller de carpintería de autor en Maitencillo. Proyectos para todo Chile.</p></div>'+
 '<nav aria-label="Mapa del sitio"><h2>Mapa del sitio</h2><ul><li><a href="index.html">Inicio</a></li>'+NAV.map(function(n){return '<li><a href="'+n[1]+'">'+n[2]+'</a></li>'}).join('')+'<li><a href="cotizar.html">Cotizar</a></li></ul></nav>'+
-'<div><h2>Contacto</h2><ul><li><a href="mailto:[CORREO]">[Correo pendiente]</a></li><li><a href="https://wa.me/'+MA.whatsapp.num+'">WhatsApp '+MA.whatsapp.ver+'</a></li><li><a href="'+MA.instagram+'">Instagram @ma.muebleriadeautor</a></li><li>Visitas al taller solo con agenda previa</li></ul></div>'+
+'<div><h2>Contacto</h2><ul><li><a href="mailto:'+MA.email+'">'+MA.email+'</a></li><li><a href="https://wa.me/'+MA.whatsapp.num+'">WhatsApp '+MA.whatsapp.ver+'</a></li><li><a href="'+MA.instagram+'">Instagram @ma.muebleriadeautor</a></li><li>Visitas al taller solo con agenda previa</li></ul></div>'+
 '<div><h2>Portafolio 2026</h2><ul><li><a href="'+MA.catalogo.url+'" download>Descargar catálogo (PDF, 8 MB)</a></li><li><a href="cotizar.html">Cotizar un proyecto</a></li></ul></div>'+
 '</div><div class="ft-bottom mono"><span>© 2026 MA Mueblería de autor</span><span>Maitencillo, Chile</span></div></div>';
 document.body.appendChild(ft);
@@ -88,7 +96,7 @@ if(page==='acabados'){
   $('#list').innerHTML=MA.acabados.map(function(a,n){
     var ps=MA.piezas.filter(function(p){return p.acabado===a.slug});
     var pr=a.proyectos.map(function(s){var p=MA.p('proyectos',s);return '<a href="proyecto.html?p='+s+'">'+esc(p.nombre)+'</a>'});
-    return '<article id="'+a.slug+'" class="detail" style="border-top:1px solid var(--ink);padding-top:48px"><div class="detail-info"><span class="mono muted">Acabado 0'+(n+1)+'</span><h2 class="h2">'+esc(a.nombre)+'</h2><p class="lead">'+esc(a.texto)+'</p><div>'+specs(a.ficha)+'</div>'+
+    return '<article id="'+a.slug+'" class="detail" style="padding-top:48px"><div class="detail-info"><span class="mono muted">Acabado 0'+(n+1)+'</span><h2 class="h2">'+esc(a.nombre)+'</h2><p class="lead">'+esc(a.texto)+'</p><div>'+specs(a.ficha)+'</div>'+
     ((ps.length||pr.length)?'<p class="muted">Lo usamos en: '+pr.concat(ps.map(function(p){return '<a href="pieza.html?p='+p.slug+'">'+esc(p.nombre)+'</a>'})).join(', ')+'</p>':'')+
     '<div class="btns"><a class="btn btn-primary" href="cotizar.html?acabado='+a.slug+'">Quiero este acabado</a></div></div><div class="gallery">'+a.fotos.map(function(f){return '<img src="'+im(f[0])+'" alt="'+esc(f[1])+'" loading="lazy">'}).join('')+'</div></article>';
   }).join('');
@@ -131,7 +139,7 @@ if(hero&&(page==='proyecto'||page==='pieza'||page==='sillon'||!!document.querySe
 
 /* Header: se esconde al bajar y vuelve al subir */
 var lastY=scrollY,ticking=false;
-function onScroll(){var y=scrollY,open=hd.classList.contains('open')||hd.contains(document.activeElement);
+function onScroll(){var y=scrollY,open=root.classList.contains('menu-open')||hd.contains(document.activeElement);
   hd.classList.toggle('hide',!open&&y>320&&y>lastY);hd.classList.toggle('scrolled',y>8);lastY=y;
   if(mbar){var h=root.scrollHeight-innerHeight,p=h>0?y/h:0;mbar.style.setProperty('--p',p.toFixed(4));mbar.classList.toggle('show',!nearFt)}
   ticking=false}
@@ -158,3 +166,7 @@ if(!reduce&&matchMedia('(hover: none), (pointer: coarse)').matches){
     s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},700)},{passive:true});
 }
 })();
+
+/* Cinta colaboradores: pausa (WCAG 2.2.2) */
+(function(){var b=document.querySelector('.mq-pause'),m=document.querySelector('.mq');if(!b||!m)return;
+b.addEventListener('click',function(){var on=m.classList.toggle('paused');b.setAttribute('aria-pressed',on);b.textContent=on?'Reanudar':'Pausar'})})();

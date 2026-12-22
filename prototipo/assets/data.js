@@ -6,6 +6,7 @@ var S = '-ma-muebleria-de-autor.jpg';
 function im(n){ return IMG + n + S; }
 
 var MA = {
+  email: 'martin.acuna.landerretche@gmail.com',
   whatsapp: { num: '56982175508', ver: '+56 9 8217 5508' },
   catalogo: { url: 'assets/catalogo-ma-muebleria-de-autor-2026.pdf', peso: 'PDF · 8 MB' },
   instagram: 'https://www.instagram.com/ma.muebleriadeautor/',
